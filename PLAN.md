@@ -62,13 +62,22 @@ Each component in `engine.json` declares its level. L1 must always exist for eve
 | Table generation | Python 3.11+ (`uv` project in `tools/`) with CoolProp, Cantera | Never linked into Rust; outputs binary tables |
 | Result store | Directory: `manifest.json` + zstd-compressed little-endian array chunks | Readable from Rust, Python and the browser; `res export --vtk` for ParaView |
 | App | Vite + React + TypeScript; `@xyflow/react` (2D); `three` + `@react-three/fiber` (3D); `uplot` (plots) | Talks to `res serve` (local HTTP) |
-| L3 | OpenFOAM / SU2 via generated case directories | Optional, not required for any acceptance test before Phase 9 |
+| L3 | SU2 (native Windows) / OpenFOAM (via WSL2) through generated case directories | Optional, not required for any acceptance test before Phase 9 |
 
 In-house time integrators (SSP-RK3, BDF2/ESDIRK + Newton) are specified in spec 02; do not add SUNDIALS/PETSc FFI unless a phase explicitly needs it.
 
 ### Target hardware and compute budget
 
-Target machine: AMD Ryzen 9 9900X (12 cores / 24 threads), 64 GB RAM, NVIDIA RTX 5070 (12 GB VRAM). OS not specified: all code must build on Windows and Linux; macOS is a development platform only (this repository was created on macOS).
+Target machine: AMD Ryzen 9 9900X (12 cores / 24 threads), 64 GB RAM, NVIDIA RTX 5070 (12 GB VRAM). OS: **Windows 11 (x86-64)**. Windows is the primary build, test and performance platform; macOS is a secondary development platform only (this repository was created on macOS), so the workspace must also compile there, without the `gpu` feature.
+
+Windows requirements:
+- Rust `stable-x86_64-pc-windows-msvc` with Visual Studio Build Tools (MSVC + Windows SDK). No dependency may require MSYS/MinGW or a Unix shell to build.
+- All tooling is invoked through `cargo`, `uv` and `npm` scripts that work in PowerShell; no bash-only scripts. Use `std::path` everywhere, never hard-coded `/` separators; keep result-store paths short (long-path limit).
+- CI runs on `windows-latest` (required) and `macos-latest` (compile + unit tests).
+- Python tools: CoolProp and Cantera from PyPI wheels (both ship Windows builds) under `uv`.
+- CUDA (Phase 9): NVIDIA driver + CUDA Toolkit for Windows; `cudarc` with dynamic loading so the non-GPU build has no CUDA dependency.
+- L3 external solvers: OpenFOAM runs under WSL2 (Ubuntu) on Windows; the adapter writes the case to a WSL-accessible path and launches via `wsl.exe`. SU2 has native Windows binaries and is the preferred first L3 backend.
+- `res serve` binds to `127.0.0.1` only.
 
 - **CPU first.** All solvers are f64 and parallelized with `rayon` (12 physical cores; pin to physical cores, not SMT threads, for memory-bound loops). Parameter sweeps run several single-case jobs concurrently (default 6 jobs × 2 threads).
 - **GPU for solvers is a Phase 9 option**, behind a `gpu` cargo feature: CUDA via `cudarc`, f64, for `res-axi` (multicolor point-implicit instead of LU-SGS, which is sequential) and `res-cht` (Jacobi/Chebyshev-preconditioned CG). WGSL has no f64, so `wgpu` compute is not used for physics. Main payoff is batched operating-point sweeps for ROM training.
