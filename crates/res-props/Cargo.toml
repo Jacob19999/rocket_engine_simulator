@@ -1,0 +1,16 @@
+[package]
+name = "res-props"
+description = "Fluid property tables: real-fluid (rho, e) lookup with a two-phase dome (spec 01 §3.1)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+{
+  "fluid": "RP1",
+  "base_fluid": "n-Dodecane",
+  "method": "Molar-mass scaling of the n-dodecane Helmholtz EOS: rho' = k rho and all mass-specific quantities divided by k, with k chosen so the surrogate density matches the measured RP-1 density at the reference state below.",
+  "T_ref_K": 296.469,
+  "p_ref_Pa": 83690.0,
+  "rho_ref_kg_m3": 799.04,
+  "citation": "Magee, J.W., Bruno, T.J., Friend, D.G., Huber, M.L., Laesecke, A., Lemmon, E.W., McLinden, M.O., Perkins, R.A., Baranski, J., Widegren, J.A., 'Thermophysical Properties Measurements and Models for Rocket Propellant RP-1: Phase I', NISTIR 6646, NIST, February 2007. Table 8 (original sample, Archimedes sinker, +/-0.10 % k=2): mean of the three determinations at 23.283/23.319/23.355 C, 83.67-83.72 kPa: 799.01, 799.09, 799.01 kg/m3.",
+  "check_against_spec": "Spec 01 §3.1 quotes rho ~ 810 kg/m3 at 288 K [VERIFY]. Linear interpolation of the same Table 8 between 2.90 C (813.25) and 23.32 C (799.04) gives 804.8 kg/m3 at 288.15 K; the ultra-low-sulfur sample (Table 9) gives 807.1 kg/m3. See docs/spec/ERRATA.md E-001."
+}

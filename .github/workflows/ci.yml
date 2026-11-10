@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Primary platform (PLAN §3): format, lint, tables, all tests, app build.
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: astral-sh/setup-uv@v5
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Generate fluid tables (acceptance fluids)
+        run: uv run --project tools python tools/gen_fluid_tables.py --fluids O2 CH4 N2
+      - name: Test
+        run: cargo test --workspace --release
+      - name: V&V
+        run: cargo run --release -p res-cli -- vv run all
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: App
+        working-directory: app
+        run: |
+          npm ci
+          npm run build
+
+  # Secondary platform: the workspace must compile and its unit tests pass.
+  # The table acceptance tests need generated tables and run on Windows only.
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --workspace --all-targets
+      - name: Unit tests
+        run: cargo test --workspace --lib --bins
+      - name: Graph and result-store tests
+        run: cargo test -p res-core -p res-io

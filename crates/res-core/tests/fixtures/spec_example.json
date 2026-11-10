@@ -1,0 +1,21 @@
+{
+  "schema": "res.engine/1",
+  "name": "spec_example",
+  "fluids": { "ox": "O2", "fuel": "RP1", "pressurant": "He" },
+  "environment": { "altitude_m": 0.0, "p_ambient_Pa": null, "accel_m_s2": 9.80665 },
+  "components": [
+    { "id": "lox_tank", "type": "Tank",  "level": "L1", "params": { } },
+    { "id": "lox_line", "type": "Pipe",  "level": "L1", "params": { "length": 2.0, "diameter": 0.15, "roughness": 1e-5, "n_cells": 40 } },
+    { "id": "mov",      "type": "Valve", "level": "L1", "params": { "cv_max": 900, "characteristic": "ball", "actuator": "pneumatic" } },
+    { "id": "amb",      "type": "Ambient", "level": "L1", "params": { } },
+    { "id": "cap1",     "type": "Cap", "level": "L1", "params": { } },
+    { "id": "cap2",     "type": "Cap", "level": "L1", "params": { } }
+  ],
+  "connections": [
+    { "a": "lox_tank.out", "b": "lox_line.a" },
+    { "a": "lox_line.b", "b": "mov.a" },
+    { "a": "mov.b", "b": "amb.a" },
+    { "a": "lox_tank.press_in", "b": "cap1.a" },
+    { "a": "lox_tank.vent", "b": "cap2.a" }
+  ]
+}
