@@ -1,0 +1,40 @@
+# Pressure-fed demo controller (spec 07 §1.2). Phase 0: used only to check that
+# every signal resolves against engine.json. Timings and thresholds are
+# placeholders until the engine is sized in Phase 2. Units are SI.
+sample_time: 0.001
+references:
+  Pc_ref: 2.0e6
+states:
+  - name: pressurize
+    on_enter:
+      - { set: reg_ox.cmd, value: 1.0 }
+      - { set: reg_fuel.cmd, value: 1.0 }
+    transitions:
+      - { when: "P_lox_tank > 2.8e6 and P_ch4_tank > 2.8e6 and t_state > 0.5", goto: ignition }
+      - { when: "t_state > 10.0", goto: abort }
+  - name: ignition
+    on_enter:
+      - { set: chamber.igniter, value: 1 }
+    schedule:
+      - { t: 0.00, set: mov.cmd, value: 0.2 }
+      - { t: 0.05, set: mfv.cmd, value: 0.3 }
+      - { t: 0.20, ramp: mov.cmd, to: 1.0, rate: 4.0 }
+      - { t: 0.25, ramp: mfv.cmd, to: 1.0, rate: 4.0 }
+    transitions:
+      - { when: "Pc > 0.9 * Pc_ref", goto: mainstage }
+      - { when: "t_state > 2.0", goto: abort }
+  - name: mainstage
+    on_enter:
+      - { set: chamber.igniter, value: 0 }
+    transitions:
+      - { when: "t_state > 5.0", goto: shutdown }
+  - name: shutdown
+    schedule:
+      - { t: 0.00, ramp: mov.cmd, to: 0.0, rate: 10.0 }
+      - { t: 0.05, ramp: mfv.cmd, to: 0.0, rate: 10.0 }
+  - name: abort
+    on_enter:
+      - { set: mov.cmd, value: 0.0 }
+      - { set: mfv.cmd, value: 0.0 }
+redlines:
+  - { signal: Pc, max: 2.6e6, persist: 3, action: abort }

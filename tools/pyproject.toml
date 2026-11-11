@@ -1,0 +1,14 @@
+[project]
+name = "res-tools"
+version = "0.1.0"
+description = "Offline table generators for the rocket engine simulator (never linked into Rust)"
+requires-python = ">=3.11"
+dependencies = [
+    "CoolProp>=6.6",
+    "numpy>=1.26",
+]
+
+# Cantera is added in Phase 2 (gen_equil_tables.py, gen_flamelets.py).
+
+[tool.uv]
+package = false

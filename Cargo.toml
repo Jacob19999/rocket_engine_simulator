@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[workspace.dependencies]
+res-core = { path = "crates/res-core" }
+res-props = { path = "crates/res-props" }
+res-io = { path = "crates/res-io" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+serde_yaml_ng = "0.10"
+thiserror = "2"
+clap = { version = "4", features = ["derive"] }
+zstd = "0.13"
+sha2 = "0.10"
+tiny_http = "0.12"
+
+[workspace.lints.clippy]
+# Physics code reads better with the textbook symbol names and argument lists.
+many_single_char_names = "allow"
+too_many_arguments = "allow"
+excessive_precision = "allow"
+# `!(x > 0.0)` is used deliberately: it is also true for NaN, which must be rejected.
+neg_cmp_op_on_partial_ord = "allow"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+debug = 1

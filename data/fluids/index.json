@@ -1,0 +1,84 @@
+{
+ "generator": "tools/gen_fluid_tables.py",
+ "coolprop_version": "8.0.0",
+ "tables": [
+  {
+   "fluid": "CH4",
+   "coolprop_name": "Methane",
+   "sha256": "856dbae43e7bc6876136e5567d3e4839998cb2d4cbfefd246ff9db4b2eabbf2f",
+   "T_crit_K": 190.56400265128698,
+   "p_crit_Pa": 4599200.474282439,
+   "rho_crit_kg_m3": 162.66015756923193,
+   "T_reducing_K": 190.564,
+   "T_triple_K": 90.6941,
+   "mass_scale": 1.0,
+   "citation": "CoolProp 8.0.0 HEOS backend, fluid 'Methane', EOS reference key: Setzmann-JPCRD-1991",
+   "note": "T_crit/p_crit are the critical point of the EOS as located by CoolProp; T_reducing is the published critical temperature used as the EOS reducing parameter."
+  },
+  {
+   "fluid": "H2",
+   "coolprop_name": "Hydrogen",
+   "sha256": "563a82748882b8bcc63e779f492bec3724ba6fa67c5205a8a10f36fabd47a317",
+   "T_crit_K": 33.1443326883113,
+   "p_crit_Pa": 1296357.6060553084,
+   "rho_crit_kg_m3": 31.24993661467063,
+   "T_reducing_K": 33.145,
+   "T_triple_K": 13.957,
+   "mass_scale": 1.0,
+   "citation": "CoolProp 8.0.0 HEOS backend, fluid 'Hydrogen', EOS reference key: Leachman-JPCRD-2009",
+   "note": "T_crit/p_crit are the critical point of the EOS as located by CoolProp; T_reducing is the published critical temperature used as the EOS reducing parameter."
+  },
+  {
+   "fluid": "He",
+   "coolprop_name": "Helium",
+   "sha256": "954c64dfcd86c55ab23bdb057907e34663ff64da4ce8780b513c6833722ff2df",
+   "T_crit_K": 5.195300013635951,
+   "p_crit_Pa": 228322.7892147868,
+   "rho_crit_kg_m3": 69.58492718954426,
+   "T_reducing_K": 5.1953,
+   "T_triple_K": 2.1768,
+   "mass_scale": 1.0,
+   "citation": "CoolProp 8.0.0 HEOS backend, fluid 'Helium', EOS reference key: OrtizVega-JPCRD-2019",
+   "note": "T_crit/p_crit are the critical point of the EOS as located by CoolProp; T_reducing is the published critical temperature used as the EOS reducing parameter."
+  },
+  {
+   "fluid": "N2",
+   "coolprop_name": "Nitrogen",
+   "sha256": "c27141b8cc56b933baf769e78ac687ef707dc8b36f7f648c663ee543ec7284f5",
+   "T_crit_K": 126.19199999958556,
+   "p_crit_Pa": 3395800.444647145,
+   "rho_crit_kg_m3": 313.29999997632996,
+   "T_reducing_K": 126.192,
+   "T_triple_K": 63.151,
+   "mass_scale": 1.0,
+   "citation": "CoolProp 8.0.0 HEOS backend, fluid 'Nitrogen', EOS reference key: Span-JPCRD-2000",
+   "note": "T_crit/p_crit are the critical point of the EOS as located by CoolProp; T_reducing is the published critical temperature used as the EOS reducing parameter."
+  },
+  {
+   "fluid": "O2",
+   "coolprop_name": "Oxygen",
+   "sha256": "741d96870028dd3324d0e494659b03cf2baf56a6f2d3c7974d172a009ef2f763",
+   "T_crit_K": 154.59938983528554,
+   "p_crit_Pa": 5046410.521187217,
+   "rho_crit_kg_m3": 426.93404874789627,
+   "T_reducing_K": 154.581,
+   "T_triple_K": 54.361000000000004,
+   "mass_scale": 1.0,
+   "citation": "CoolProp 8.0.0 HEOS backend, fluid 'Oxygen', EOS reference key: Schmidt-FPE-1985,Stewart-JPCRD-1991",
+   "note": "T_crit/p_crit are the critical point of the EOS as located by CoolProp; T_reducing is the published critical temperature used as the EOS reducing parameter."
+  },
+  {
+   "fluid": "RP1",
+   "coolprop_name": "n-Dodecane",
+   "sha256": "a46e2e8e4d94bae61dc52e0eb19c8766cb99e18c007714fd7cf6b41881439931",
+   "T_crit_K": 658.1000268582027,
+   "p_crit_Pa": 1817569.5498990365,
+   "rho_crit_kg_m3": 242.40321404196996,
+   "T_reducing_K": 658.1,
+   "T_triple_K": 263.6,
+   "mass_scale": 1.069717732146838,
+   "citation": "CoolProp 8.0.0 HEOS backend, fluid 'n-Dodecane', EOS reference key: Lemmon-EF-2004",
+   "note": "T_crit/p_crit are the critical point of the EOS as located by CoolProp; T_reducing is the published critical temperature used as the EOS reducing parameter."
+  }
+ ]
+}
