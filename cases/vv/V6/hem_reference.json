@@ -1,0 +1,108 @@
+{
+ "generator": "tools/gen_vv_hem.py",
+ "coolprop_version": "8.0.0",
+ "citation": "CoolProp HEOS backend (Bell et al., Ind. Eng. Chem. Res. 53 (2014) 2498); equilibrium (p, s) flash",
+ "definition": "G_max = max over p_b <= p_t <= p_a of rho(p_t, s_a) sqrt(2 (h_a - h(p_t, s_a))) (spec 02 \u00a74.3)",
+ "cases": [
+  {
+   "fluid": "O2",
+   "label": "subcooled liquid, 1 K below saturation",
+   "p_a": 500000.0,
+   "t_a": 107.80617084357935,
+   "x_a": null,
+   "p_b": 100000.0,
+   "g_max": 8530.861405751471,
+   "p_throat": 465282.3989948815
+  },
+  {
+   "fluid": "O2",
+   "label": "far subcooled liquid",
+   "p_a": 2000000.0,
+   "t_a": 90.0,
+   "x_a": null,
+   "p_b": 50000.0,
+   "g_max": 65978.67023301766,
+   "p_throat": 95450.62330912541
+  },
+  {
+   "fluid": "O2",
+   "label": "two-phase x = 0.001",
+   "p_a": 1000000.0,
+   "t_a": null,
+   "x_a": 0.001,
+   "p_b": 200000.0,
+   "g_max": 11417.220723067749,
+   "p_throat": 785705.4325952823
+  },
+  {
+   "fluid": "O2",
+   "label": "two-phase x = 0.05",
+   "p_a": 1000000.0,
+   "t_a": null,
+   "x_a": 0.05,
+   "p_b": 100000.0,
+   "g_max": 9613.66731508758,
+   "p_throat": 720761.1004672772
+  },
+  {
+   "fluid": "O2",
+   "label": "supercritical",
+   "p_a": 6000000.0,
+   "t_a": 160.0,
+   "x_a": null,
+   "p_b": 1000000.0,
+   "g_max": 29177.287330095085,
+   "p_throat": 3848942.0981087415
+  },
+  {
+   "fluid": "O2",
+   "label": "gas",
+   "p_a": 2000000.0,
+   "t_a": 300.0,
+   "x_a": null,
+   "p_b": 500000.0,
+   "g_max": 4948.846345496809,
+   "p_throat": 1053833.3103776826
+  },
+  {
+   "fluid": "N2",
+   "label": "two-phase x = 0.001",
+   "p_a": 800000.0,
+   "t_a": null,
+   "x_a": 0.001,
+   "p_b": 100000.0,
+   "g_max": 8904.92784098862,
+   "p_throat": 620756.9578265742
+  },
+  {
+   "fluid": "N2",
+   "label": "two-phase x = 0.2",
+   "p_a": 500000.0,
+   "t_a": null,
+   "x_a": 0.2,
+   "p_b": 100000.0,
+   "g_max": 3804.767057826777,
+   "p_throat": 320958.759061811
+  },
+  {
+   "fluid": "CH4",
+   "label": "subcooled liquid, 1 K below saturation",
+   "p_a": 1000000.0,
+   "t_a": 148.13877744682785,
+   "x_a": null,
+   "p_b": 200000.0,
+   "g_max": 7327.097176862014,
+   "p_throat": 814170.5997878537
+  },
+  {
+   "fluid": "CH4",
+   "label": "far subcooled liquid",
+   "p_a": 3000000.0,
+   "t_a": 120.0,
+   "x_a": null,
+   "p_b": 150000.0,
+   "g_max": 48105.61256513115,
+   "p_throat": 180148.10297956734
+  }
+ ]
+}

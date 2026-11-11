@@ -1,0 +1,9 @@
+# Cold-flow sequence for cold_flow_demo (Phase 1: timed commands; the
+# controller and sequencer arrive with res-control in Phase 2).
+t_end: 1.5
+dt_out: 0.001
+field_dt_out: 0.005
+mode: auto
+commands:
+  - { t: 0.10, set: mov.cmd, value: 1.0 }
+  - { t: 1.00, set: mov.cmd, value: 0.0 }

@@ -1,0 +1,21 @@
+[package]
+name = "res-net1d"
+description = "L1 flow network: 1D finite-volume pipes, junctions, tanks, branches; SSP-RK3 and BDF2 (spec 02)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+res-core.workspace = true
+res-props.workspace = true
+res-valve.workspace = true
+res-io.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+thiserror.workspace = true
+faer.workspace = true
+
+[lints]
+workspace = true
