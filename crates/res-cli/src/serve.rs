@@ -10,7 +10,7 @@
 //! GET  /api/runs/<id>/events
 //! GET  /api/runs/<id>/file/<rel>           array sidecar (.json) or data (.bin)
 //! GET  /api/jobs                           launched jobs and their progress
-//! POST /api/jobs   {"engine": "<rel>", "dummy": true, "t_end": 3.0}
+//! POST /api/jobs   {"engine": "<rel>", "t_end": 3.0, "dummy": false}   L1 run (run.yaml next to the engine), or synthetic with "dummy": true
 //! GET  /…                                  the built app from <root>/app/dist, if present
 //! ```
 
@@ -165,9 +165,7 @@ fn launch_job(root: &Path, jobs: &Jobs, body: &Value) -> Reply {
             "body must contain \"engine\": \"<path relative to the project root>\"",
         );
     };
-    if body.get("dummy").and_then(Value::as_bool) != Some(true) {
-        return Reply::error(501, "no solver is available yet (L1 flow network is Phase 1); set \"dummy\": true for a synthetic placeholder result");
-    }
+    let dummy = body.get("dummy").and_then(Value::as_bool) == Some(true);
     let Some(path) = safe_join(root, rel) else {
         return Reply::error(400, "bad engine path");
     };
@@ -175,14 +173,33 @@ fn launch_job(root: &Path, jobs: &Jobs, body: &Value) -> Reply {
         Ok(e) => e,
         Err(e) => return Reply::error(422, e.to_string()),
     };
-    let mut cfg = RunConfig::default();
-    if let Some(t_end) = body
+    let t_end = body
         .get("t_end")
         .and_then(Value::as_f64)
-        .filter(|t| *t > 0.0 && *t <= 600.0)
-    {
-        cfg.t_end = t_end;
+        .filter(|t| *t > 0.0 && *t <= 600.0);
+    let mut cfg = RunConfig::default();
+    let mut net_cfg = res_net1d::record::RunConfig::default();
+    if !dummy {
+        if let Some(msg) = res_net1d::build::unsupported(&engine) {
+            return Reply::error(
+                422,
+                format!("{msg}; use \"dummy\": true for a synthetic placeholder result"),
+            );
+        }
+        // run.yaml next to the engine, if any
+        let run_yaml = path.with_file_name("run.yaml");
+        if run_yaml.exists() {
+            match res_net1d::record::RunConfig::load(&run_yaml) {
+                Ok(c) => net_cfg = c,
+                Err(e) => return Reply::error(422, e.to_string()),
+            }
+        }
     }
+    if let Some(t) = t_end {
+        cfg.t_end = t;
+        net_cfg.t_end = t;
+    }
+    let tables = root.join("data").join("fluids");
     let dir = res_io::next_run_dir(&root.join("runs"));
     // reserve the directory now so two quick requests cannot pick the same name
     if let Err(e) = std::fs::create_dir_all(&dir) {
@@ -217,8 +234,16 @@ fn launch_job(root: &Path, jobs: &Jobs, body: &Value) -> Reply {
                 f(job);
             }
         };
-        let result = write_dummy_run(&engine, &cfg, &dir, &|p| update(&|j| j.progress = p))
-            .map_err(|e| e.to_string());
+        let progress = |p: f64| update(&|j| j.progress = p);
+        let result = if dummy {
+            write_dummy_run(&engine, &cfg, &dir, &progress)
+                .map(|_| ())
+                .map_err(|e| e.to_string())
+        } else {
+            res_net1d::record::run_engine(&engine, &net_cfg, &tables, &dir, &progress)
+                .map(|_| ())
+                .map_err(|e| e.to_string())
+        };
         match result {
             Ok(_) => update(&|j| {
                 j.status = "complete".into();
@@ -448,7 +473,7 @@ mod tests {
         );
         assert_eq!(get("/api/runs/run_0001/file/manifest.exe").status, 400);
         assert_eq!(get("/api/nope").status, 404);
-        // a real (non-dummy) run is refused until Phase 1
+        // a real run of an engine with a combustion chamber is refused until Phase 2
         let reply = route(
             &root,
             &jobs,
@@ -456,6 +481,7 @@ mod tests {
             "/api/jobs",
             br#"{"engine":"cases/engines/pressure_fed_demo/engine.json"}"#,
         );
-        assert_eq!(reply.status, 501);
+        assert_eq!(reply.status, 422);
+        assert!(String::from_utf8_lossy(&reply.body).contains("Phase 2"));
     }
 }

@@ -23,8 +23,8 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Lint
         run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: Generate fluid tables (acceptance fluids)
-        run: uv run --project tools python tools/gen_fluid_tables.py --fluids O2 CH4 N2
+      - name: Generate fluid tables (Phase 0 acceptance fluids, plus He and RP1 for Phase 1)
+        run: uv run --project tools python tools/gen_fluid_tables.py --fluids O2 CH4 N2 He RP1
       - name: Test
         run: cargo test --workspace --release
       - name: V&V

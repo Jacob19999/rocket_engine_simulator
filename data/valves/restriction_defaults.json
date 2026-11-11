@@ -1,0 +1,13 @@
+{
+  "description": "Default coefficients of the restriction laws (spec 02 §4). The Rust constants in res-valve and res-net1d carry the same values.",
+  "params": {
+    "cc_sharp_edged": 0.62,
+    "cd_orifice_by_diameter": 0.61,
+    "jet_angle_deg": 69.0
+  },
+  "citations": {
+    "cc_sharp_edged": "[VERIFY] spec 02 §4 value for a sharp-edged orifice, not yet checked against a primary source (ERRATA E-017). Configurable per element ('cc').",
+    "cd_orifice_by_diameter": "Typical sharp-edged orifice discharge coefficient, used only when an element is given by its diameter without 'cd' or 'cda'.",
+    "jet_angle_deg": "Merritt, Hydraulic Control Systems (Wiley, 1967), flow force on a sharp-edged spool port with zero radial clearance; spec 02 §6.2a [VERIFY]."
+  }
+}

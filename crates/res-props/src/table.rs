@@ -495,6 +495,15 @@ impl FluidTable {
         ))
     }
 
+    /// Saturation pressure at temperature `t`; `None` outside triple..critical.
+    pub fn p_sat(&self, t: f64) -> Option<f64> {
+        let sat = &self.sat;
+        if !(t >= sat.t_min() && t <= self.meta.t_crit) {
+            return None;
+        }
+        Some(sat.ev(&sat.p, sat.theta_of_t(t)).0)
+    }
+
     /// State at pressure and enthalpy.
     ///
     /// Along `e = h − p/ρ` the table pressure is monotone in ρ with slope `c²`,

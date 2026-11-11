@@ -1,0 +1,36 @@
+{
+  "schema": "res.engine/1",
+  "name": "cold_flow_demo",
+  "notes": "Phase 1 L1 demo: LOX cold-flow test stand. Helium-pressurized run tank with a relief valve, inclined feed line, pneumatic main oxidizer valve, injector manifold and injector discharging to ambient. Valve commands are in run.yaml (no controller before Phase 2). Sizes are illustrative, not from a real article.",
+  "fluids": { "ox": "O2", "pressurant": "He" },
+  "environment": { "altitude_m": 0.0, "p_ambient_Pa": null, "accel_m_s2": 9.80665 },
+  "components": [
+    { "id": "lox_tank", "type": "Tank", "level": "L1", "params": { "fluid": "ox", "pressurant": "pressurant", "volume": 0.12, "p_ullage": 3.0e6, "T_liquid": 90.0, "T_ullage": 120.0, "fill_fraction": 0.8 } },
+    { "id": "press_cap", "type": "Cap", "level": "L1", "params": {} },
+    { "id": "lox_relief", "type": "ReliefValve", "level": "L1", "params": { "cda_max": 2.0e-5, "p_set": 3.6e6 } },
+    { "id": "vent_amb", "type": "Ambient", "level": "L1", "params": {} },
+    { "id": "feed_line", "type": "Pipe", "level": "L1", "params": { "length": 2.0, "diameter": 0.025, "roughness": 1.5e-5, "n_cells": 40, "inclination": -1.0 } },
+    { "id": "mov", "type": "Valve", "level": "L1", "params": { "cda_max": 3.0e-4, "characteristic": "linear", "actuator": "pneumatic", "x_init": 0.0 } },
+    { "id": "manifold", "type": "Junction", "level": "L1", "params": { "n_ports": 2, "volume": 2.0e-4, "p_init": 101325.0, "T_init": 90.0 } },
+    { "id": "lox_inj", "type": "Injector", "level": "L1", "params": { "cda": 6.0e-5 } },
+    { "id": "inj_amb", "type": "Ambient", "level": "L1", "params": {} },
+    { "id": "P_tank", "type": "Sensor", "level": "L1", "params": { "tap": "lox_tank.out", "quantity": "p" } },
+    { "id": "P_manifold", "type": "Sensor", "level": "L1", "params": { "tap": "manifold.p1", "quantity": "p" } },
+    { "id": "mdot_inj", "type": "Sensor", "level": "L1", "params": { "tap": "lox_inj.a", "quantity": "mdot" } }
+  ],
+  "connections": [
+    { "a": "lox_tank.press_in", "b": "press_cap.a" },
+    { "a": "lox_tank.vent", "b": "lox_relief.a" },
+    { "a": "lox_relief.b", "b": "vent_amb.a" },
+    { "a": "lox_tank.out", "b": "feed_line.a" },
+    { "a": "feed_line.b", "b": "mov.a" },
+    { "a": "mov.b", "b": "manifold.p1" },
+    { "a": "manifold.p2", "b": "lox_inj.a" },
+    { "a": "lox_inj.b", "b": "inj_amb.a" }
+  ],
+  "layout2d": {
+    "lox_tank": [80, 200], "press_cap": [80, 60], "lox_relief": [280, 60], "vent_amb": [480, 60],
+    "feed_line": [280, 240], "mov": [480, 240], "manifold": [680, 240], "lox_inj": [880, 240], "inj_amb": [1080, 240],
+    "P_tank": [80, 360], "P_manifold": [680, 380], "mdot_inj": [880, 380]
+  }
+}

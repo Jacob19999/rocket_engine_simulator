@@ -1,0 +1,28 @@
+{
+  "description": "Default pneumatic main propellant valve actuator (spec 02 §6.2a): normally closed piston with a 3-way pilot solenoid, nitrogen actuation gas.",
+  "citation": "Engineering default chosen so that the opening time (~30 ms) lies inside the 20-200 ms range stated in spec 02 §6.2 [VERIFY]; not vendor data. Jet angle 69 deg: Merritt, Hydraulic Control Systems (1967), sharp-edged orifice, zero clearance.",
+  "params": {
+    "t_delay": 0.010,
+    "tau_sol": 0.003,
+    "p_supply": 4.0e6,
+    "t_gas": 293.15,
+    "gamma": 1.4,
+    "r_gas": 296.8,
+    "cda_pilot": 2.0e-6,
+    "piston_area": 1.0e-3,
+    "v_dead": 2.0e-5,
+    "stroke": 0.02,
+    "mass": 0.3,
+    "spring_rate": 2.0e4,
+    "preload": 0.02,
+    "friction": {
+      "sigma0": 1.0e5,
+      "sigma1": 300.0,
+      "sigma2": 50.0,
+      "f_coulomb": 50.0,
+      "f_static": 70.0,
+      "v_stribeck": 0.01
+    },
+    "jet_angle_deg": 69.0
+  }
+}

@@ -1,8 +1,9 @@
 //! `res` — command-line front end (spec 08 §3).
 //!
-//! Phase 0 implements `validate`, `schema`, `props`, `run --dummy`, `vv run`
-//! and `serve`. The remaining commands of the spec (`design`, `mesh`,
-//! `steady`, `l2`, `rom`, `export`) arrive with their phases.
+//! Implemented: `validate`, `schema`, `props`, `run` (L1 network, Phase 1;
+//! `--dummy` for synthetic data), `vv run` and `serve`. The remaining commands
+//! of the spec (`design`, `mesh`, `steady`, `l2`, `rom`, `export`) arrive with
+//! their phases.
 
 mod dummy;
 mod serve;
@@ -60,15 +61,18 @@ enum Command {
         #[arg(long, default_value = "data/fluids")]
         tables: PathBuf,
     },
-    /// Transient job → result store
+    /// Transient L1 network job → result store
     Run {
         engine: PathBuf,
-        /// Run configuration (YAML): t_end, dt_out, field_dt_out
+        /// Run configuration (YAML); default: run.yaml next to the engine, if present
         #[arg(long)]
         config: Option<PathBuf>,
         /// Parent directory of the run directory
         #[arg(long, default_value = "runs")]
         out: PathBuf,
+        /// Directory with the generated property tables
+        #[arg(long, default_value = "data/fluids")]
+        tables: PathBuf,
         /// Write a SYNTHETIC placeholder result (no physics) for UI development
         #[arg(long)]
         dummy: bool,
@@ -134,10 +138,11 @@ fn run(cli: Cli) -> AnyResult<ExitCode> {
             engine,
             config,
             out,
+            tables,
             dummy,
         } => {
             if !dummy {
-                return Err("no solver is available yet: the L1 flow network is Phase 1. Use `res run --dummy` for a synthetic placeholder result.".into());
+                return run_l1(&engine, config.as_deref(), &out, &tables);
             }
             let cfg = match config {
                 Some(path) => dummy::RunConfig::load(&path)?,
@@ -166,6 +171,39 @@ fn run(cli: Cli) -> AnyResult<ExitCode> {
             Ok(ExitCode::SUCCESS)
         }
     }
+}
+
+fn run_l1(engine: &Path, config: Option<&Path>, out: &Path, tables: &Path) -> AnyResult<ExitCode> {
+    let eng = Engine::load_validated(engine)?;
+    let default_cfg = engine.with_file_name("run.yaml");
+    let cfg = match config {
+        Some(p) => res_net1d::record::RunConfig::load(p)?,
+        None if default_cfg.exists() => res_net1d::record::RunConfig::load(&default_cfg)?,
+        None => res_net1d::record::RunConfig::default(),
+    };
+    let dir = res_io::next_run_dir(out);
+    let last = std::cell::Cell::new(-1i32);
+    let manifest = res_net1d::record::run_engine(&eng, &cfg, tables, &dir, &|p| {
+        let pct = (p * 10.0).floor() as i32;
+        if pct > last.get() {
+            last.set(pct);
+            eprint!("\r{:3}%", pct * 10);
+        }
+    });
+    eprintln!();
+    let manifest = manifest?;
+    println!(
+        "wrote {} ({} signals, {} pipes, {:.1} s wall time)",
+        dir.display(),
+        manifest
+            .series
+            .values()
+            .map(|g| g.signals.len())
+            .sum::<usize>(),
+        manifest.fields1d.len(),
+        manifest.wall_time_s
+    );
+    Ok(ExitCode::SUCCESS)
 }
 
 fn validate(path: &Path, as_json: bool) -> AnyResult<ExitCode> {

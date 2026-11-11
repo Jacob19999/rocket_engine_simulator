@@ -1,0 +1,13 @@
+{
+  "description": "Default electromechanical servo throttle valve actuator (spec 02 §6.2b). Angles in stroke units (0..1).",
+  "citation": "Engineering default inside the omega_n 30-100 rad/s range stated in spec 02 §6.2 [VERIFY]; not vendor data.",
+  "params": {
+    "omega_n": 50.0,
+    "zeta": 0.7,
+    "t_delay": 0.002,
+    "rate_max": 5.0,
+    "accel_max": 500.0,
+    "backlash": 0.002,
+    "quantization": 0.0005
+  }
+}

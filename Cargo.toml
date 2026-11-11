@@ -12,6 +12,8 @@ publish = false
 res-core = { path = "crates/res-core" }
 res-props = { path = "crates/res-props" }
 res-io = { path = "crates/res-io" }
+res-valve = { path = "crates/res-valve" }
+res-net1d = { path = "crates/res-net1d" }
 
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
@@ -21,6 +23,7 @@ clap = { version = "4", features = ["derive"] }
 zstd = "0.13"
 sha2 = "0.10"
 tiny_http = "0.12"
+faer = { version = "0.24", default-features = false, features = ["std", "sparse-linalg"] }
 
 [workspace.lints.clippy]
 # Physics code reads better with the textbook symbol names and argument lists.
